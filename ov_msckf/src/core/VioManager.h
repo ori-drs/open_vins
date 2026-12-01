@@ -227,6 +227,7 @@ protected:
 
   // If we did a zero velocity update
   bool did_zupt_update = false;
+  // True once any ZUPT has been accepted, stays true
   bool has_done_zupt = false;
   bool has_moved_since_zupt = false;
 
