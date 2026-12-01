@@ -96,7 +96,7 @@ public:
   void initialize_with_gt(Eigen::Matrix<double, 17, 1> imustate);
 
   /// If we are initialized and have done at least one update (feature or ZUPT)
-  bool initialized() { return is_initialized_vio && timelastupdate != -1; }
+  bool initialized() { return is_initialized_vio && (timelastupdate != -1 || has_done_zupt); }
 
   /// Timestamp that the system was initialized at
   double initialized_time() { return startup_time; }
@@ -227,6 +227,7 @@ protected:
 
   // If we did a zero velocity update
   bool did_zupt_update = false;
+  bool has_done_zupt = false;
   bool has_moved_since_zupt = false;
 
   // Good features that where used in the last update (used in visualization)
